@@ -187,3 +187,6 @@ body.motion-paused .delivery-icon{animation:none;translate:none}
 .tour-grid .tour-status{font-size:14px}
 .delivery-note a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.tour-grid{grid-template-columns:1fr;max-width:470px;margin:auto;gap:24px}.tour-grid .tour-stage{aspect-ratio:auto;min-height:420px;border-radius:22px}.tour-grid .tour-placeholder{padding:28px 22px}.tour-grid .tour-placeholder h3{font-size:30px}.tour-grid .tour-placeholder .tour-promise{font-size:26px}.tour-grid .tour-orbit{margin-bottom:18px}.hero-copy>.eyebrow{line-height:1.7}}
+
+.hero-description{font-size:20px;line-height:1.6}
+@media(max-width:800px){.hero-description{font-size:18px}}
