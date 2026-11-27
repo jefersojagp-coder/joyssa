@@ -21,7 +21,7 @@ if (production) {
 const url = production
   ? "https://joysushibar.com.br/"
   : "https://joy-sushi-bar-nova-versao.jefersojagp.chatgpt.site/";
-const title = "Joy Sushi Bar | Japonês em Alphaville e Praia do Forte";
+const title = "Joy Sushi Bar | Japonês em Salvador e Praia do Forte";
 const description =
   "Conheça o Joy Sushi Bar no Alpha Mall, em Alphaville, Salvador, e na Praia do Forte. Veja os cardápios, endereços, horários e WhatsApp de cada unidade.";
 let html = readFileSync(`${target}/index.html`, "utf8");
@@ -115,6 +115,8 @@ const organization = {
   "@type": "Organization",
   "@id": `${url}#joy`,
   name: "Joy Sushi Bar",
+  description:
+    "Restaurante japonês em Salvador e Praia do Forte, com unidades no Alpha Mall, em Alphaville, e na Rua da Aurora, em Mata de São João.",
   url,
   logo: `${url}assets/logo.png`,
   sameAs: restaurant.sameAs,

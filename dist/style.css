@@ -177,3 +177,13 @@ body.motion-paused .delivery-icon{animation:none;translate:none}
 @media(max-width:480px){.menu-locations{grid-template-columns:1fr;max-width:360px;gap:22px}.menu-location{padding:30px}.menu-location strong{font-size:56px}.menu-location-label{font-size:11px}.menu-location-action{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.menu-location{transition:none}.menu-location:hover{transform:none}}
 .motion-paused .menu-location{transition:none}.motion-paused .menu-location:hover{transform:none}
+
+.tour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.tour-grid .tour-stage{aspect-ratio:1;min-height:420px;border-radius:28px}
+.tour-grid .tour-label{font-size:14px;letter-spacing:2px}
+.tour-grid .tour-placeholder h3{font-size:clamp(28px,3vw,38px);margin:15px 0 20px}
+.tour-grid .tour-placeholder p{font-size:16px;line-height:1.7;max-width:330px;margin-inline:auto}
+.tour-grid .tour-placeholder .tour-promise{font:400 clamp(23px,2.4vw,30px)/1.25 var(--serif);color:var(--ink);margin-bottom:16px}
+.tour-grid .tour-status{font-size:14px}
+.delivery-note a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.tour-grid{grid-template-columns:1fr;max-width:470px;margin:auto;gap:24px}.tour-grid .tour-stage{aspect-ratio:auto;min-height:420px;border-radius:22px}.tour-grid .tour-placeholder{padding:28px 22px}.tour-grid .tour-placeholder h3{font-size:30px}.tour-grid .tour-placeholder .tour-promise{font-size:26px}.tour-grid .tour-orbit{margin-bottom:18px}.hero-copy>.eyebrow{line-height:1.7}}

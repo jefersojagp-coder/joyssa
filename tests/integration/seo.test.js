@@ -126,7 +126,7 @@ it("keeps the complete menu and local answers accessible without JavaScript", ()
   expect(doc.querySelectorAll("h1")).toHaveLength(1);
   expect(doc.querySelector("h1").textContent).toBe("VOCÊ MERECEJOY!");
   expect(doc.querySelector(".hero-description").textContent).toContain(
-    "Alphaville, Salvador",
+    "Salvador e Praia do Forte",
   );
   expect(doc.querySelectorAll(".menu-item")).toHaveLength(141);
   expect(doc.querySelectorAll(".menu-group[hidden]")).toHaveLength(0);
