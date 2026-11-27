@@ -269,3 +269,55 @@ test("menus remain readable and PDFs reachable without JavaScript", async ({
   await expect(page.locator(".menu-editions")).toBeHidden();
   await context.close();
 });
+
+test("shows two locations with independent routes and WhatsApp contacts", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/#visite");
+  await page.locator("#motion-toggle").click({ force: true });
+  const section = page.locator("#visite");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.locator(".location-card")).toHaveCount(2);
+  await expect(section.locator(".eyebrow")).toHaveText("NOSSOS ENDEREÇOS");
+  const alpha = page.locator("#unidade-alphaville");
+  const praia = page.locator("#unidade-praia-do-forte");
+  await expect(alpha).toContainText("11h às 23h");
+  await expect(alpha.locator(".location-whatsapp")).toHaveAttribute(
+    "href",
+    /wa\.me\/5571981890965/,
+  );
+  await expect(praia).toContainText("Rua da Aurora, s/n");
+  await expect(praia).toContainText("Mata de São João");
+  await expect(praia).toContainText("Segunda a domingo");
+  await expect(praia).toContainText("15h às 23h");
+  await expect(praia.locator(".location-whatsapp")).toHaveAttribute(
+    "href",
+    /wa\.me\/5571993096140/,
+  );
+  await expect(praia.locator(".visit-photo")).toHaveAttribute(
+    "href",
+    /Rua%20da%20Aurora/,
+  );
+  await expect(praia.locator("img")).toHaveJSProperty("complete", true);
+  expect(
+    await praia.locator("img").evaluate((image) => image.naturalWidth),
+  ).toBeGreaterThan(0);
+  const a = await alpha.boundingBox();
+  const b = await praia.boundingBox();
+  if (page.viewportSize().width > 760) {
+    expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+    expect(b.x).toBeGreaterThan(a.x + a.width);
+  } else {
+    expect(b.y).toBeGreaterThan(a.y + a.height);
+    expect(Math.abs(a.x - b.x)).toBeLessThan(2);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await testInfo.attach("joy-locations", {
+    body: await section.screenshot(),
+    contentType: "image/png",
+  });
+});

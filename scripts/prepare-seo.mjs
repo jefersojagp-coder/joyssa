@@ -21,17 +21,19 @@ if (production) {
 const url = production
   ? "https://joysushibar.com.br/"
   : "https://joy-sushi-bar-nova-versao.jefersojagp.chatgpt.site/";
-const title = "Joy Sushi Bar | Restaurante japonês em Alphaville, Salvador";
+const title = "Joy Sushi Bar | Japonês em Alphaville e Praia do Forte";
 const description =
-  "Joy Sushi Bar no Alpha Mall, Alphaville, Salvador. Conheça os sushis, barcas e menu executivo. Peça delivery pelo WhatsApp, iFood ou 99Food.";
+  "Conheça o Joy Sushi Bar no Alpha Mall, em Alphaville, Salvador, e na Praia do Forte. Veja os cardápios, endereços, horários e WhatsApp de cada unidade.";
 let html = readFileSync(`${target}/index.html`, "utf8");
 const doc = new JSDOM(html).window.document;
 const restaurant = {
   "@type": "Restaurant",
   "@id": `${url}#restaurante`,
-  name: "Joy Sushi Bar",
-  url,
-  description,
+  name: "Joy Sushi Bar — Alphaville",
+  url: `${url}#unidade-alphaville`,
+  branchOf: { "@id": `${url}#joy` },
+  description:
+    "Restaurante japonês no Shopping Alpha Mall, em Alphaville, Salvador.",
   telephone: "+5571981890965",
   servesCuisine: "Japonesa",
   address: {
@@ -68,8 +70,54 @@ const restaurant = {
       closes: "23:00",
     },
   ],
-  hasMap: doc.querySelector(".visit-photo").href,
+  hasMap: doc.querySelector("#unidade-alphaville .visit-photo").href,
   sameAs: [doc.querySelector(".instagram-center").href],
+};
+const praiaDoForte = {
+  "@type": "Restaurant",
+  "@id": `${url}#restaurante-praia-do-forte`,
+  name: "Joy Sushi Bar — Praia do Forte",
+  url: `${url}#unidade-praia-do-forte`,
+  branchOf: { "@id": `${url}#joy` },
+  description:
+    "Restaurante japonês na Rua da Aurora, na Praia do Forte, em Mata de São João, Bahia.",
+  telephone: "+5571993096140",
+  servesCuisine: "Japonesa",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Rua da Aurora, s/n — Praia do Forte",
+    addressLocality: "Mata de São João",
+    addressRegion: "BA",
+    addressCountry: "BR",
+  },
+  image: `${url}assets/joy-praia-do-forte.png`,
+  logo: `${url}assets/logo.png`,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ].map((day) => `https://schema.org/${day}`),
+      opens: "15:00",
+      closes: "23:00",
+    },
+  ],
+  hasMap: doc.querySelector("#unidade-praia-do-forte .visit-photo").href,
+  sameAs: restaurant.sameAs,
+};
+const organization = {
+  "@type": "Organization",
+  "@id": `${url}#joy`,
+  name: "Joy Sushi Bar",
+  url,
+  logo: `${url}assets/logo.png`,
+  sameAs: restaurant.sameAs,
 };
 const menus = [
   {
@@ -105,7 +153,9 @@ const menus = [
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
+    organization,
     restaurant,
+    praiaDoForte,
     ...menus,
     {
       "@type": "WebSite",
@@ -113,7 +163,7 @@ const graph = {
       name: "Joy Sushi Bar",
       url,
       inLanguage: "pt-BR",
-      publisher: { "@id": restaurant["@id"] },
+      publisher: { "@id": organization["@id"] },
     },
     {
       "@type": "WebPage",
@@ -123,7 +173,10 @@ const graph = {
       description,
       inLanguage: "pt-BR",
       isPartOf: { "@id": `${url}#website` },
-      mainEntity: { "@id": restaurant["@id"] },
+      mainEntity: [
+        { "@id": restaurant["@id"] },
+        { "@id": praiaDoForte["@id"] },
+      ],
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: `${url}assets/barca.jpg`,
@@ -178,7 +231,7 @@ writeFileSync(
 );
 rmSync(`${target}/sitemap.xml`, { force: true });
 if (production) {
-  const imageEntries = restaurant.image
+  const imageEntries = [...restaurant.image, praiaDoForte.image]
     .map(
       (image) => `<image:image><image:loc>${image}</image:loc></image:image>`,
     )

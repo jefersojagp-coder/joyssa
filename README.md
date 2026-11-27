@@ -57,3 +57,7 @@ Destino: https://github.com/jefersojagp-coder/joyssa. O acesso de escrita foi au
 A fachada usa a nova imagem Alpha Mall enviada em 13/09/2026. A categoria Quentes & doces usa a fotografia real de yakisoba RBS09772.jpg, do acervo do Joy, com enquadramento preservado e arquivo otimizado para web. O PDF WhatsApp v17 substitui a versão anterior apenas no download; os 141 itens do cardápio navegável foram preservados.
 
 Os downloads foram atualizados em 14/10/2026 com os arquivos originais JOY-cardapio-v17-WhatsApp.pdf (14 páginas) e JOY-menu-executivo-A4-v4.pdf (2 páginas). Esta atualização altera somente os PDFs e seus links; produtos e preços do cardápio navegável permanecem preservados.
+
+## Unidade Praia do Forte
+
+Adicionada em 27/11/2026 à seção Nossos endereços, ao lado de Alphaville. Endereço informado pelo cliente: Rua da Aurora, s/n, Praia do Forte, Mata de São João, Bahia. Horário: segunda a domingo, 15h às 23h. WhatsApp: (71) 99309-6140. Fachada fornecida pelo cliente, preservada em `dist/assets/joy-praia-do-forte.png`. Cada unidade possui rota, telefone e horários próprios. Os PDFs e canais de delivery existentes não foram atribuídos automaticamente à nova unidade.

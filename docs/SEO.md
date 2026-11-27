@@ -62,3 +62,7 @@ Usar Search Console para impressões, cliques, consultas, páginas indexadas e e
 - https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
 - https://developers.google.com/search/docs/appearance/ai-features
 - https://support.google.com/business/answer/7091?hl=pt-BR
+
+## Atualização de unidades — 27/11/2026
+
+A seção Nossos endereços apresenta Alphaville e Praia do Forte, lado a lado no computador e em sequência no celular. Praia do Forte: Rua da Aurora, s/n, Mata de São João, BA; WhatsApp +55 71 99309-6140; todos os dias, 15h–23h. Dados fornecidos pelo cliente nesta data. O JSON-LD possui duas entidades Restaurant, associadas à marca Joy Sushi Bar, com endereço, telefone, horário e mapa próprios. O título e a descrição de compartilhamento incluem as duas localidades. Não foram presumidos área de delivery, menu ou canais iFood/99Food para Praia do Forte. Os horários anteriores de Alphaville foram preservados.

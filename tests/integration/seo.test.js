@@ -49,6 +49,36 @@ it("exports indexable production metadata without changing the presentation prev
     business.address.addressLocality,
   );
   expect(business.aggregateRating).toBeUndefined();
+  expect(graph.filter((entry) => entry["@type"] === "Restaurant")).toHaveLength(
+    2,
+  );
+  const praia = graph.find(
+    (entry) => entry["@id"] === `${url}#restaurante-praia-do-forte`,
+  );
+  expect(praia.telephone).toBe("+5571993096140");
+  expect(praia.address).toMatchObject({
+    streetAddress: "Rua da Aurora, s/n — Praia do Forte",
+    addressLocality: "Mata de São João",
+  });
+  expect(praia.openingHoursSpecification[0]).toMatchObject({
+    opens: "15:00",
+    closes: "23:00",
+  });
+  expect(praia.openingHoursSpecification[0].dayOfWeek).toHaveLength(7);
+  expect(praia.hasMap).toBe(
+    doc.querySelector("#unidade-praia-do-forte .visit-photo").href,
+  );
+  expect(
+    doc.querySelector("#unidade-praia-do-forte address").textContent,
+  ).toContain(praia.address.addressLocality);
+  expect(
+    doc.querySelector('#unidade-praia-do-forte a[href^="tel:"]').href,
+  ).toBe(`tel:${praia.telephone}`);
+  expect(
+    existsSync(`work/joy-production/${praia.image.slice(url.length)}`),
+  ).toBe(true);
+  expect(praia.hasMenu).toBeUndefined();
+
   expect(business.openingHoursSpecification).toHaveLength(2);
   expect(business.openingHoursSpecification[0]).toMatchObject({
     opens: "11:00",
