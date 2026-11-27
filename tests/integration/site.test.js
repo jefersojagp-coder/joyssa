@@ -103,6 +103,7 @@ it("interrupts pointer accordion transitions without losing the final state", as
 });
 
 it("keeps products collapsed until requested and restores entry focus on close", () => {
+  document.querySelector("#open-salvador-menu").click();
   const panel = document.querySelector("#joy-menu-panel");
   const entry = document.querySelector("#open-joy-menu");
   expect(panel.hidden).toBe(true);
@@ -121,6 +122,7 @@ it("keeps products collapsed until requested and restores entry focus on close",
 });
 
 it("switches between full and executive menus without mixing prices", () => {
+  document.querySelector("#open-salvador-menu").click();
   const full = document.querySelector("#joy-menu-panel");
   const executive = document.querySelector("#executive-menu-panel");
   const button = document.querySelector("#open-executive-menu");
@@ -139,4 +141,40 @@ it("switches between full and executive menus without mixing prices", () => {
   document.querySelector('[data-jump="temakis"]').click();
   expect(executive.hidden).toBe(true);
   expect(full.hidden).toBe(false);
+});
+
+it("requires a location choice and keeps Salvador menus out of Praia do Forte", () => {
+  const salvador = document.querySelector("#salvador-menu-panel");
+  const praia = document.querySelector("#praia-menu-panel");
+  expect(salvador.hidden).toBe(true);
+  expect(praia.hidden).toBe(true);
+  expect(salvador.contains(document.querySelector("#salvador-menu-pdf"))).toBe(
+    true,
+  );
+  expect(salvador.contains(document.querySelector(".executive-pdf"))).toBe(
+    true,
+  );
+  document.querySelector('[data-jump="temakis"]').click();
+  expect(salvador.hidden).toBe(true);
+  expect(document.activeElement.id).toBe("open-salvador-menu");
+  document.querySelector("#open-salvador-menu").click();
+  expect(salvador.hidden).toBe(false);
+  expect(document.querySelector("#joy-menu-panel").hidden).toBe(false);
+  expect(
+    document
+      .querySelector('[data-filter="temakis"]')
+      .getAttribute("aria-pressed"),
+  ).toBe("true");
+  document.querySelector("#open-praia-menu").click();
+  expect(salvador.hidden).toBe(true);
+  expect(salvador.inert).toBe(true);
+  expect(praia.hidden).toBe(false);
+  expect(praia.textContent).toContain("Em breve");
+  expect(praia.querySelectorAll(".price, .pdf-link")).toHaveLength(0);
+  document.querySelector('[data-close-location="praia"]').click();
+  expect(praia.hidden).toBe(true);
+  expect(document.activeElement.id).toBe("open-praia-menu");
+  document.querySelector("#open-salvador-menu").click();
+  expect(document.querySelector("#joy-menu-panel").hidden).toBe(true);
+  expect(document.querySelector("#executive-menu-panel").hidden).toBe(true);
 });

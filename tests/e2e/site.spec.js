@@ -6,6 +6,9 @@ test("cardápio, delivery and responsive layout", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#hero-title")).toContainText("VOCÊ MERECE");
   await expect(page.locator("#joy-menu-panel")).toBeHidden();
+  if (await page.locator("#salvador-menu-panel").isHidden()) {
+    await page.locator("#open-salvador-menu").click();
+  }
   await page.locator("#open-joy-menu").click();
   await page.locator('[data-filter="temakis"]').click();
   await expect(page.locator(".menu-group:visible").first()).toHaveAttribute(
@@ -54,6 +57,7 @@ test("reduced motion and keyboard navigation", async ({ page, isMobile }) => {
     await expect(page.locator("#mobile-nav")).toBeHidden();
     await expect(page.locator(".menu-toggle")).toBeFocused();
   }
+  await page.locator("#open-salvador-menu").press("Enter");
   await page.locator("#open-joy-menu").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#joy-menu-panel-title")).toBeFocused();
@@ -173,10 +177,11 @@ test("menu covers disclose products on request and preserve product shortcuts", 
   await expect(page.locator(".menu-edition-executive")).toContainText(
     "ALMOÇO EXECUTIVO",
   );
-  await expect(page.locator(".menu-heading .pdf-link")).toHaveAttribute(
+  await expect(page.locator("#salvador-menu-pdf")).toHaveAttribute(
     "href",
     "assets/cardapio-joy.pdf?v=17",
   );
+  await page.locator("#open-salvador-menu").click();
   await page.locator(".menu-editions").scrollIntoViewIfNeeded();
   await expect(
     page.locator('img[src$="cardapio-capa-v15.webp"]'),
@@ -185,6 +190,9 @@ test("menu covers disclose products on request and preserve product shortcuts", 
     body: await page.locator(".menu-editions").screenshot(),
     contentType: "image/png",
   });
+  if (await page.locator("#salvador-menu-panel").isHidden()) {
+    await page.locator("#open-salvador-menu").click();
+  }
   await page.locator("#open-joy-menu").click();
   await expect(page.locator("#joy-menu-panel")).toBeVisible();
   for (const category of [
@@ -221,6 +229,9 @@ test("executive lunch opens independently with its own prices and PDF", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#cardapio");
   await expect(page.locator("#executive-menu-panel")).toBeHidden();
+  if (await page.locator("#salvador-menu-panel").isHidden()) {
+    await page.locator("#open-salvador-menu").click();
+  }
   await page.locator("#open-joy-menu").click();
   await page.locator("#open-executive-menu").click();
   await expect(page.locator("#joy-menu-panel")).toBeHidden();
@@ -245,6 +256,9 @@ test("executive lunch opens independently with its own prices and PDF", async ({
   await expect(page.locator("#open-executive-menu")).toBeFocused();
   await page.locator("#open-executive-menu").press("Enter");
   await expect(page.locator("#executive-menu-panel-title")).toBeFocused();
+  if (await page.locator("#salvador-menu-panel").isHidden()) {
+    await page.locator("#open-salvador-menu").click();
+  }
   await page.locator("#open-joy-menu").click();
   await expect(panel).toBeHidden();
   await expect(page.locator("#joy-menu-panel")).toBeVisible();
@@ -320,4 +334,44 @@ test("shows two locations with independent routes and WhatsApp contacts", async 
     body: await section.screenshot(),
     contentType: "image/png",
   });
+});
+
+test("location cards disclose only their own menus", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#cardapio");
+  await expect(page.locator("#menu-title")).toHaveText("Cardápios do Joy.");
+  await expect(page.locator("#salvador-menu-panel")).toBeHidden();
+  await expect(page.locator("#praia-menu-panel")).toBeHidden();
+  await expect(page.locator("#salvador-menu-pdf")).toBeHidden();
+  await page.locator(".menu-locations").scrollIntoViewIfNeeded();
+  await testInfo.attach("menu-locations", {
+    body: await page.locator(".menu-locations").screenshot(),
+    contentType: "image/png",
+  });
+  await page.locator('[data-jump="temakis"]').first().click();
+  await expect(page.locator("#salvador-menu-panel")).toBeHidden();
+  await expect(page.locator("#open-salvador-menu")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#joy-menu-panel")).toBeVisible();
+  await expect(page.locator('[data-filter="temakis"]')).toBeFocused();
+  await page.locator("#open-praia-menu").click();
+  await expect(page.locator("#praia-menu-panel")).toBeVisible();
+  await expect(page.locator("#praia-menu-panel")).toContainText("Em breve");
+  await expect(page.locator("#salvador-menu-panel")).toBeHidden();
+  await expect(page.locator(".price:visible")).toHaveCount(0);
+  await expect(page.locator(".pdf-link:visible")).toHaveCount(0);
+  await page.locator('[data-close-location="praia"]').click();
+  await expect(page.locator("#open-praia-menu")).toBeFocused();
+  await page.locator("#open-salvador-menu").click();
+  await expect(page.locator("#open-joy-menu")).toBeVisible();
+  await expect(page.locator("#open-executive-menu")).toBeVisible();
+  await expect(page.locator("#joy-menu-panel")).toBeHidden();
+  await expect(page.locator("#executive-menu-panel")).toBeHidden();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

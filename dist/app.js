@@ -103,6 +103,56 @@ document
     executiveEntry.focus({ preventScroll: true });
     executiveEntry.scrollIntoView({ behavior: "instant", block: "center" });
   });
+const locationMenus = ["salvador", "praia"].map((id) => {
+  const panel = document.querySelector(`#${id}-menu-panel`);
+  panel.hidden = true;
+  panel.inert = true;
+  return {
+    id,
+    panel,
+    button: document.querySelector(`#open-${id}-menu`),
+    disclose: createDisclosure(panel, motionAllowed),
+  };
+});
+let selectedLocation = null;
+let pendingCategory = null;
+function selectMenuLocation(id, keyboard = false) {
+  const selected = locationMenus.find((location) => location.id === id);
+  selectedLocation = selected?.id ?? null;
+  setCardapioOpen(false, true);
+  setExecutiveOpen(false, true);
+  for (const location of locationMenus) {
+    const open = location === selected;
+    location.button.setAttribute("aria-expanded", String(open));
+    void location.disclose(open, open ? keyboard : true);
+  }
+  if (selected) {
+    document.querySelector(`#${id}-menu-title`).focus({ preventScroll: true });
+    selected.panel.scrollIntoView({
+      behavior: motionAllowed() && !keyboard ? "smooth" : "instant",
+      block: "start",
+    });
+    if (id === "salvador" && pendingCategory) {
+      chooseCategory(pendingCategory, true, keyboard);
+    }
+    pendingCategory = null;
+  }
+}
+for (const location of locationMenus) {
+  location.button.addEventListener("click", (event) => {
+    selectMenuLocation(
+      selectedLocation === location.id ? null : location.id,
+      event.detail === 0,
+    );
+  });
+  document
+    .querySelector(`[data-close-location="${location.id}"]`)
+    .addEventListener("click", () => {
+      selectMenuLocation(null, true);
+      location.button.focus({ preventScroll: true });
+      location.button.scrollIntoView({ behavior: "instant", block: "center" });
+    });
+}
 const groups = [...document.querySelectorAll(".menu-group")];
 const categoryPhotos = {
   combinados: ["barca-premium.webp", "Barca especial do Joy"],
@@ -151,6 +201,13 @@ function chooseCategory(category, scroll = false, keyboard = false) {
       ],
       { duration: 220, easing: "cubic-bezier(.22,1,.36,1)" },
     );
+  }
+  if (scroll && selectedLocation !== "salvador") {
+    pendingCategory = category;
+    const entry = document.querySelector("#open-salvador-menu");
+    entry.focus({ preventScroll: true });
+    entry.scrollIntoView({ behavior: "instant", block: "center" });
+    return;
   }
   if (scroll) {
     setCardapioOpen(true, keyboard);

@@ -124,7 +124,7 @@ const menus = [
     id: "menu-joy",
     name: "Cardápio Joy",
     selector: "[data-filter]",
-    pdf: ".menu-heading .pdf-link",
+    pdf: "#salvador-menu-pdf",
   },
   {
     id: "menu-executivo",
