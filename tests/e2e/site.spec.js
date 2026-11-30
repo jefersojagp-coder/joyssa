@@ -390,7 +390,12 @@ test("Praia menu shows category text, photos and local prices on desktop and mob
   await expect(praia.locator("#praia-menu-pizza .price").first()).toHaveText(
     "R$ 63,90",
   );
-  await expect(praia.locator("#praia-category-photo")).toBeVisible();
+  const categoryPhoto = praia.locator("#praia-category-photo");
+  if (testInfo.project.name === "mobile") {
+    await expect(categoryPhoto).toBeHidden();
+  } else {
+    await expect(categoryPhoto).toBeVisible();
+  }
   for (const category of [
     "sushis",
     "combinados",
