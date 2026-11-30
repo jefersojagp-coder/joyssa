@@ -138,7 +138,7 @@ const menus = [
   {
     id: "menu-praia-do-forte",
     name: "Cardápio Joy — Praia do Forte",
-    selector: ".praia-categories button",
+    selector: "[data-praia-filter]",
     pdf: "#praia-menu-pdf",
   },
 ].map((menu) => ({

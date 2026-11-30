@@ -156,7 +156,7 @@ for (const location of locationMenus) {
       location.button.scrollIntoView({ behavior: "instant", block: "center" });
     });
 }
-const groups = [...document.querySelectorAll(".menu-group")];
+const groups = [...document.querySelectorAll("#joy-menu-panel .menu-group")];
 const categoryPhotos = {
   combinados: ["barca-premium.webp", "Barca especial do Joy"],
   sushis: ["sashimi-premium.webp", "Sushis e sashimis do Joy"],

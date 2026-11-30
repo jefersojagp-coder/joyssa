@@ -277,7 +277,7 @@ test("menus remain readable and PDFs reachable without JavaScript", async ({
   await page.goto("http://127.0.0.1:4173/#cardapio");
   await expect(page.locator("#joy-menu-panel")).toBeVisible();
   await expect(page.locator("#executive-menu-panel")).toBeVisible();
-  await expect(page.locator(".menu-item")).toHaveCount(141);
+  await expect(page.locator(".menu-item")).toHaveCount(282);
   await expect(page.locator(".executive-item")).toHaveCount(33);
   await expect(page.locator(".executive-pdf")).toBeVisible();
   await expect(page.locator(".menu-editions")).toBeHidden();
@@ -359,10 +359,10 @@ test("location cards disclose only their own menus", async ({
   await page.locator("#open-praia-menu").click();
   await expect(page.locator("#praia-menu-panel")).toBeVisible();
   await expect(page.locator("#praia-menu-panel")).toContainText(
-    "Folheie o cardápio",
+    "Explore as categorias",
   );
   await expect(page.locator("#salvador-menu-panel")).toBeHidden();
-  await expect(page.locator(".price:visible")).toHaveCount(0);
+  await expect(page.locator("#praia-menu-pizza .price:visible")).toHaveCount(4);
   await expect(page.locator(".pdf-link:visible")).toHaveCount(1);
   await expect(page.locator("#praia-menu-pdf")).toBeVisible();
   await page.locator('[data-close-location="praia"]').click();
@@ -379,36 +379,57 @@ test("location cards disclose only their own menus", async ({
   ).toBe(true);
 });
 
-test("Praia menu pages remain readable and independent on desktop and mobile", async ({
+test("Praia menu shows category text, photos and local prices on desktop and mobile", async ({
   page,
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#cardapio");
   await page.locator("#open-praia-menu").click();
+  const praia = page.locator("#praia-menu-panel");
   await expect(page.locator("#open-executive-menu")).toBeHidden();
-  const image = page.locator("#praia-page-image");
-  await page.locator('[data-praia-page="3"]').click();
-  await expect(image).toHaveJSProperty("complete", true);
-  await expect(image).toHaveAttribute("src", "assets/praia-menu/03.webp");
-  expect(await image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(1000);
-  await page.locator("#praia-zoom").click();
-  await expect(page.locator("#praia-page-stage")).toHaveClass(/is-zoomed/);
-  await page.locator("#praia-zoom").click();
-  await page.locator("#praia-page-select").selectOption("16");
-  await expect(page.locator("#praia-page-next")).toBeDisabled();
-  await page.locator("#praia-page-select").selectOption("1");
-  await expect(page.locator("#praia-page-prev")).toBeDisabled();
-  await page.locator('[data-praia-page="15"]').click();
-  await expect(page.locator("#praia-reader-status")).toContainText("Bebidas");
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
+  await expect(praia.locator("#praia-menu-pizza .price").first()).toHaveText(
+    "R$ 63,90",
+  );
+  await expect(praia.locator("#praia-category-photo")).toBeVisible();
+  for (const category of [
+    "sushis",
+    "combinados",
+    "temakis",
+    "quentes",
+    "bebidas",
+    "entradas",
+  ]) {
+    await praia.locator(`[data-praia-filter="${category}"]`).click();
+    await expect(praia.locator(".menu-group:visible").first()).toHaveAttribute(
+      "data-group",
+      category,
+    );
+    await expect(page.locator("#salvador-menu-panel")).toBeHidden();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await praia.locator('[data-praia-filter="sushis"]').click();
+  await praia.locator("#praia-menu-maki summary").click();
+  await expect(
+    praia
+      .locator("#praia-menu-maki .menu-item")
+      .filter({ hasText: "Uramaki Califórnia" }),
+  ).toContainText("R$ 36,90");
+  await praia.locator('[data-praia-filter="entradas"]').click();
+  await praia.locator(".menu-layout").scrollIntoViewIfNeeded();
   await testInfo.attach("praia-menu", {
     body: await page.screenshot(),
     contentType: "image/png",
   });
+  await page.locator("#open-salvador-menu").click();
+  await page.locator("#open-joy-menu").click();
+  await page.locator('[data-filter="entradas"]').click();
+  await expect(page.locator("#menu-pizza .price").first()).toHaveText(
+    "R$ 57,90",
+  );
   const pdf = await page.request.get("/assets/cardapio-praia-do-forte.pdf");
   expect(pdf.ok()).toBe(true);
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");

@@ -1,0 +1,1185 @@
+{
+  "pizza": {
+    "title": "Pizzas japonesas",
+    "source": 3,
+    "intro": "300 g · Base de arroz japonês envolta em massa harumaki, com recheio à escolha e mussarela maçaricada.",
+    "items": [
+      {
+        "id": "pizza-01",
+        "name": "Salmão grelhado e camarão",
+        "price": "63,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "pizza-02",
+        "name": "Salmão levemente grelhado",
+        "price": "61,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "pizza-03",
+        "name": "Salmão nobre cru",
+        "price": "70,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "pizza-04",
+        "name": "Camarão selecionado",
+        "price": "69,90",
+        "desc": "",
+        "source": 3
+      }
+    ]
+  },
+  "sunomono": {
+    "title": "Sunomono",
+    "source": 3,
+    "intro": "200 g · Salada de pepino japonês em conserva.",
+    "items": [
+      {
+        "id": "sunomono-01",
+        "name": "Salmão nobre cru",
+        "price": "54,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "sunomono-02",
+        "name": "Kani",
+        "price": "48,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "sunomono-03",
+        "name": "Polvo",
+        "price": "48,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "sunomono-04",
+        "name": "Especial",
+        "price": "50,90",
+        "desc": "",
+        "source": 3
+      }
+    ]
+  },
+  "harumaki": {
+    "title": "Harumaki",
+    "source": 3,
+    "intro": "2 unidades · Massa frita com recheio à sua escolha.",
+    "items": [
+      {
+        "id": "harumaki-01",
+        "name": "Primavera",
+        "price": "30,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "harumaki-02",
+        "name": "Salmão grelhado",
+        "price": "33,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "harumaki-03",
+        "name": "Queijo",
+        "price": "31,90",
+        "desc": "",
+        "source": 3
+      },
+      {
+        "id": "harumaki-04",
+        "name": "Camarão",
+        "price": "36,90",
+        "desc": "",
+        "source": 3
+      }
+    ]
+  },
+  "nira": {
+    "title": "Nirá",
+    "source": 4,
+    "intro": "200 g · Nirá refogado em molhos especiais, com frutos do mar.",
+    "items": [
+      {
+        "id": "nira-01",
+        "name": "Lula",
+        "price": "61,90",
+        "desc": "",
+        "source": 4
+      },
+      {
+        "id": "nira-02",
+        "name": "Camarão",
+        "price": "65,90",
+        "desc": "",
+        "source": 4
+      },
+      {
+        "id": "nira-03",
+        "name": "Polvo",
+        "price": "61,90",
+        "desc": "",
+        "source": 4
+      },
+      {
+        "id": "nira-04",
+        "name": "Frutos do mar",
+        "price": "65,90",
+        "desc": "",
+        "source": 4
+      }
+    ]
+  },
+  "shimeji": {
+    "title": "Shimeji",
+    "source": 4,
+    "intro": "200 g · Cogumelos.",
+    "items": [
+      {
+        "id": "shimeji-01",
+        "name": "No alumínio",
+        "price": "52,90",
+        "desc": "",
+        "source": 4
+      },
+      {
+        "id": "shimeji-02",
+        "name": "Com camarão",
+        "price": "65,90",
+        "desc": "",
+        "source": 4
+      }
+    ]
+  },
+  "ceviche": {
+    "title": "Ceviche",
+    "source": 4,
+    "intro": "Escolha o tamanho da porção.",
+    "items": [
+      {
+        "id": "ceviche-01",
+        "name": "Individual · 250 g",
+        "price": "83,90",
+        "desc": "",
+        "source": 4
+      },
+      {
+        "id": "ceviche-02",
+        "name": "Porção · 400 g",
+        "price": "94,90",
+        "desc": "",
+        "source": 4
+      }
+    ]
+  },
+  "carpaccio": {
+    "title": "Carpaccio de salmão",
+    "source": 4,
+    "intro": "",
+    "items": [
+      {
+        "id": "carpaccio-01",
+        "name": "12 peças",
+        "price": "90,90",
+        "desc": "",
+        "source": 4
+      },
+      {
+        "id": "carpaccio-02",
+        "name": "16 peças",
+        "price": "100,90",
+        "desc": "",
+        "source": 4
+      }
+    ]
+  },
+  "sashimi": {
+    "title": "Sashimis",
+    "source": 5,
+    "intro": "Fatias de peixe ou frutos do mar, servidas sem arroz.",
+    "items": [
+      {
+        "id": "sashimi-01",
+        "name": "Salmão",
+        "price": "54,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sashimi-02",
+        "name": "Atum",
+        "price": "49,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sashimi-03",
+        "name": "Camarão",
+        "price": "50,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sashimi-04",
+        "name": "Polvo",
+        "price": "47,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sashimi-05",
+        "name": "Peixe branco",
+        "price": "46,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sashimi-06",
+        "name": "Tradicional · 15 peças",
+        "price": "160,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sashimi-07",
+        "name": "Tradicional · 30 peças",
+        "price": "263,90",
+        "desc": "",
+        "source": 5
+      }
+    ]
+  },
+  "sushi": {
+    "title": "Sushis · duplas",
+    "source": 5,
+    "intro": "Duplas de niguiris: fatias de peixe ou frutos do mar sobre arroz japonês.",
+    "items": [
+      {
+        "id": "sushi-01",
+        "name": "Maguro · atum",
+        "price": "22,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sushi-02",
+        "name": "Shake · salmão",
+        "price": "26,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sushi-03",
+        "name": "Shiromi · peixe branco",
+        "price": "20,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sushi-04",
+        "name": "Ebi · camarão",
+        "price": "25,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sushi-05",
+        "name": "Takô · polvo",
+        "price": "20,90",
+        "desc": "",
+        "source": 5
+      },
+      {
+        "id": "sushi-06",
+        "name": "Dyo · salmão picado com pimenta",
+        "price": "28,90",
+        "desc": "",
+        "source": 5
+      }
+    ]
+  },
+  "combo_trad": {
+    "title": "Combinados tradicionais",
+    "source": 6,
+    "intro": "",
+    "items": [
+      {
+        "id": "combo_trad-01",
+        "name": "Shake salmão · 12 peças",
+        "price": "70,90",
+        "desc": "5 sashimis shake, 3 niguiris de salmão e 4 shake makis.",
+        "source": 6
+      },
+      {
+        "id": "combo_trad-02",
+        "name": "Tradicional · 15 peças",
+        "price": "80,90",
+        "desc": "3 sashimis shake, 3 sashimis shiromi, 3 sashimis maguro, 3 niguiris de salmão e 3 Califórnias.",
+        "source": 6
+      },
+      {
+        "id": "combo_trad-03",
+        "name": "Tradicional · 30 peças",
+        "price": "146,90",
+        "desc": "15 sashimis (shake, maguro e shiromi), 7 niguiris, 4 shakemakis e 4 Califórnias.",
+        "source": 6
+      }
+    ]
+  },
+  "combo_esp": {
+    "title": "Combinados especiais",
+    "source": 6,
+    "intro": "",
+    "items": [
+      {
+        "id": "combo_esp-01",
+        "name": "New sushi · 10 peças",
+        "price": "76,90",
+        "desc": "Duplas especiais.",
+        "source": 6
+      },
+      {
+        "id": "combo_esp-02",
+        "name": "Joy especial · 20 peças",
+        "price": "115,90",
+        "desc": "10 sashimis e 10 novidades do chef.",
+        "source": 6
+      },
+      {
+        "id": "combo_esp-03",
+        "name": "Joy especial salmão · 20 peças",
+        "price": "149,90",
+        "desc": "10 sashimis de salmão e 10 novidades de salmão do chef.",
+        "source": 6
+      },
+      {
+        "id": "combo_esp-04",
+        "name": "Joy fitness · 20 peças",
+        "price": "131,90",
+        "desc": "10 sashimis e 10 novidades do chef sem arroz.",
+        "source": 6
+      },
+      {
+        "id": "combo_esp-05",
+        "name": "Joy fitness salmão · 20 peças",
+        "price": "164,90",
+        "desc": "10 sashimis de salmão e 10 novidades de salmão do chef sem arroz.",
+        "source": 6
+      },
+      {
+        "id": "combo_esp-06",
+        "name": "Joy personal · 30 peças",
+        "price": "230,90",
+        "desc": "Montado do jeito que o cliente quer.",
+        "source": 6
+      }
+    ]
+  },
+  "combo_chef": {
+    "title": "Exclusivos do chef",
+    "source": 7,
+    "intro": "",
+    "items": [
+      {
+        "id": "combo_chef-01",
+        "name": "Combinado hot · 16 peças",
+        "price": "83,90",
+        "desc": "4 hot rolls, 4 shake couve, 4 uramakis grill furay e 4 hot Filadélfia.",
+        "source": 7
+      },
+      {
+        "id": "combo_chef-02",
+        "name": "Combinado do chef Joy · 20 peças",
+        "price": "127,90",
+        "desc": "4 sashimis de salmão, 4 Joy makis camarão, 4 shake couve, 4 hot rolls e 4 dyos de salmão maçaricado com shimeji.",
+        "source": 7
+      },
+      {
+        "id": "combo_chef-03",
+        "name": "Combinado super salmão · 20 peças",
+        "price": "137,90",
+        "desc": "4 sashimis de salmão, 4 Joy makis, 4 Joy makis camarão, 4 dyos de salmão cru com batidinho de salmão e 4 dyos de salmão cru com shimeji.",
+        "source": 7
+      }
+    ]
+  },
+  "barca_sal": {
+    "title": "Barcas especiais de salmão",
+    "source": 8,
+    "intro": "",
+    "items": [
+      {
+        "id": "barca_sal-01",
+        "name": "Barca de salmão · 30 peças",
+        "price": "186,90",
+        "desc": "5 sashimis, 5 niguiris de salmão, 5 shakemakis, 5 hot rolls, 5 uramakis grill e 5 Joy makis especiais.",
+        "source": 8
+      },
+      {
+        "id": "barca_sal-02",
+        "name": "Barca de salmão · 40 peças",
+        "price": "230,90",
+        "desc": "5 sashimis, 5 niguiris de salmão, 5 shakemakis, 5 uramakis grill furay, 5 Joy makis especiais, 5 shake couve, 5 uramakis Califórnia e 5 hot rolls.",
+        "source": 8
+      },
+      {
+        "id": "barca_sal-03",
+        "name": "Barca de salmão · 50 peças",
+        "price": "247,90",
+        "desc": "10 sashimis, 5 niguiris de salmão, 5 shakemakis, 5 uramakis grill furay, 10 Joy makis especiais, 5 shake couve, 5 uramakis Califórnia e 5 hot rolls.",
+        "source": 8
+      }
+    ]
+  },
+  "barca_prime": {
+    "title": "Barcas prime de salmão",
+    "source": 8,
+    "intro": "",
+    "items": [
+      {
+        "id": "barca_prime-01",
+        "name": "Barca prime de salmão · 40 peças",
+        "price": "329,90",
+        "desc": "10 sashimis de salmão cru, 5 dyos de salmão cru com shimeji, 5 dyos de salmão maçaricado com shimeji, 5 dyos de salmão cru com camarão, 5 dyos de salmão maçaricado com camarão, 5 hot rolls e 5 shake couve.",
+        "source": 8
+      },
+      {
+        "id": "barca_prime-02",
+        "name": "Barca prime de salmão · 50 peças",
+        "price": "346,90",
+        "desc": "10 sashimis de salmão cru, 5 dyos de salmão cru com shimeji, 5 dyos de salmão maçaricado com shimeji, 5 dyos de salmão cru com camarão, 5 dyos de salmão maçaricado com camarão, 5 hot rolls, 5 shake couve e 10 Joy makis maçaricados.",
+        "source": 8
+      }
+    ]
+  },
+  "barca_var": {
+    "title": "Barcas especiais variadas",
+    "source": 7,
+    "intro": "",
+    "items": [
+      {
+        "id": "barca_var-01",
+        "name": "Barca variada · 30 peças",
+        "price": "167,90",
+        "desc": "5 sashimis de salmão, 5 hossomakis de atum, 5 niguiris de peixe branco, 5 uramakis de salmão grelhado, 5 dyos de peixe branco maçaricado com shimeji e 5 uramakis ebitem.",
+        "source": 7
+      },
+      {
+        "id": "barca_var-02",
+        "name": "Barca variada · 40 peças",
+        "price": "219,90",
+        "desc": "5 sashimis de salmão, 5 sashimis de peixe branco, 5 hossomakis de atum, 5 niguiris de peixe branco, 5 uramakis de salmão grelhado, 5 shake couve, 5 dyos de peixe branco maçaricado com shimeji e 5 uramakis ebitem.",
+        "source": 7
+      },
+      {
+        "id": "barca_var-03",
+        "name": "Barca variada · 50 peças",
+        "price": "236,90",
+        "desc": "5 sashimis de salmão, 5 sashimis de peixe branco, 5 sashimis de atum, 5 hossomakis de atum, 5 niguiris de peixe branco, 5 niguiris de camarão, 5 uramakis de salmão grelhado, 5 shake couve, 5 dyos de peixe branco maçaricado com shimeji e 5 uramakis ebitem.",
+        "source": 7
+      }
+    ]
+  },
+  "tem_trad": {
+    "title": "Temakis tradicionais",
+    "source": 9,
+    "intro": "160 g · Cone de alga com arroz japonês e recheio ao modo do chef.",
+    "items": [
+      {
+        "id": "tem_trad-01",
+        "name": "Jaspion · salmão",
+        "price": "47,90",
+        "desc": "",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-02",
+        "name": "Jiraia · atum",
+        "price": "41,90",
+        "desc": "",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-03",
+        "name": "Jiban · camarão",
+        "price": "46,90",
+        "desc": "",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-04",
+        "name": "Shaider · polvo",
+        "price": "40,90",
+        "desc": "",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-05",
+        "name": "Maguma",
+        "price": "48,90",
+        "desc": "Salmão fresco, cream cheese e cebolinha.",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-06",
+        "name": "Urutoraman",
+        "price": "47,90",
+        "desc": "Salmão fresco, camarão, cream cheese e cebolinha.",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-07",
+        "name": "Bicrosser",
+        "price": "46,90",
+        "desc": "Camarão selecionado, cream cheese e geleia de rubras.",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-08",
+        "name": "Shifu",
+        "price": "46,90",
+        "desc": "Camarão empanado, cream cheese e geleia de rubras.",
+        "source": 9
+      },
+      {
+        "id": "tem_trad-09",
+        "name": "Agumon",
+        "price": "49,90",
+        "desc": "Salmão cru, shimeji, cream cheese e cebolinha.",
+        "source": 9
+      }
+    ]
+  },
+  "tem_exot": {
+    "title": "Temakis exóticos",
+    "source": 9,
+    "intro": "160 g · Cone de alga com arroz japonês e recheio.",
+    "items": [
+      {
+        "id": "tem_exot-01",
+        "name": "Korata",
+        "price": "50,90",
+        "desc": "Camarão grelhado na chapa com molho de ervas.",
+        "source": 9
+      },
+      {
+        "id": "tem_exot-02",
+        "name": "Pikachu",
+        "price": "47,90",
+        "desc": "Polvo fresco, shimeji, cream cheese e cebolinha.",
+        "source": 9
+      },
+      {
+        "id": "tem_exot-03",
+        "name": "Changeman",
+        "price": "46,90",
+        "desc": "Shimeji, cream cheese com tradicional molho teriyaki.",
+        "source": 9
+      },
+      {
+        "id": "tem_exot-04",
+        "name": "Digda",
+        "price": "47,90",
+        "desc": "Salmão fresco, shiraima, cream cheese e cebolinha.",
+        "source": 9
+      },
+      {
+        "id": "tem_exot-05",
+        "name": "Temaki Joy",
+        "price": "49,90",
+        "desc": "Salmão, camarão selecionado, polvo fresco, kani, cream cheese, cebolinha e gergelim.",
+        "source": 9
+      },
+      {
+        "id": "tem_exot-06",
+        "name": "Big Joy · 320 g",
+        "price": "90,90",
+        "desc": "O dobro do recheio.",
+        "source": 9
+      }
+    ]
+  },
+  "extras": {
+    "title": "Extras",
+    "source": 10,
+    "intro": "",
+    "items": [
+      {
+        "id": "extras-01",
+        "name": "Temaki sem arroz",
+        "price": "18,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-02",
+        "name": "Temaki Di Prato s/arroz",
+        "price": "24,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-03",
+        "name": "Cream cheese",
+        "price": "8,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-04",
+        "name": "Sriracha · molho apimentado",
+        "price": "8,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-05",
+        "name": "Gergelim",
+        "price": "6,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-06",
+        "name": "Geleia de rubras",
+        "price": "9,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-07",
+        "name": "Gengibre",
+        "price": "8,90",
+        "desc": "",
+        "source": 10
+      },
+      {
+        "id": "extras-08",
+        "name": "Embalagem para viagem",
+        "price": "4,90",
+        "desc": "",
+        "source": 10
+      }
+    ]
+  },
+  "tem_hot": {
+    "title": "Temakis hot",
+    "source": 10,
+    "intro": "160 g · Cone de massa harumaki frita com arroz e recheio.",
+    "items": [
+      {
+        "id": "tem_hot-01",
+        "name": "Pokémon",
+        "price": "51,90",
+        "desc": "Salmão grelhado, cream cheese e cebolinha.",
+        "source": 10
+      },
+      {
+        "id": "tem_hot-02",
+        "name": "Digimon",
+        "price": "51,90",
+        "desc": "Camarão fresco, kani, cream cheese e cebolinha.",
+        "source": 10
+      },
+      {
+        "id": "tem_hot-03",
+        "name": "Naruto",
+        "price": "53,90",
+        "desc": "Camarão fresco, salmão grelhado, cream cheese e cebolinha.",
+        "source": 10
+      },
+      {
+        "id": "tem_hot-04",
+        "name": "Yu Yu Hakusho",
+        "price": "51,90",
+        "desc": "Camarão fresco, cream cheese e cebolinha.",
+        "source": 10
+      }
+    ]
+  },
+  "diprato": {
+    "title": "Di Prato",
+    "source": 10,
+    "intro": "450 g · Temaki com arroz, envolto em lâmina de salmão maçaricada, geleia de rubras e molhos especiais.",
+    "items": [
+      {
+        "id": "diprato-01",
+        "name": "Ken Jeong",
+        "price": "94,90",
+        "desc": "Camarão selecionado, polvo, kani tradicional, cebolinha e cream cheese.",
+        "source": 10
+      },
+      {
+        "id": "diprato-02",
+        "name": "Chun-Li",
+        "price": "100,90",
+        "desc": "Salmão em cubos com cebolinha e cream cheese.",
+        "source": 10
+      },
+      {
+        "id": "diprato-03",
+        "name": "Bruce Lee",
+        "price": "98,90",
+        "desc": "Camarão, cream cheese e gergelim.",
+        "source": 10
+      },
+      {
+        "id": "diprato-04",
+        "name": "Jackie Chan",
+        "price": "96,90",
+        "desc": "Brócolis, shimeji e cream cheese.",
+        "source": 10
+      },
+      {
+        "id": "diprato-05",
+        "name": "John Woo",
+        "price": "93,90",
+        "desc": "Hot roll, molho tarê e cream cheese.",
+        "source": 10
+      },
+      {
+        "id": "diprato-06",
+        "name": "Di Prato",
+        "price": "98,90",
+        "desc": "Camarão empanado, cream cheese, geleia de rubras e cebolinha.",
+        "source": 10
+      }
+    ]
+  },
+  "maki": {
+    "title": "Makimonos e rolls",
+    "source": 12,
+    "intro": "Makimonos enrolados na alga com arroz e rolls na massa de harumaki.",
+    "items": [
+      {
+        "id": "maki-01",
+        "name": "Sanduíche maki · 6 unidades",
+        "price": "61,90",
+        "desc": "Salmão e camarão frescos, cream cheese e pimenta de rubras.",
+        "source": 12
+      },
+      {
+        "id": "maki-02",
+        "name": "Marina maki · 6 unidades",
+        "price": "54,90",
+        "desc": "Dyo de salmão com arroz, camarão flambado e molhos especiais.",
+        "source": 12
+      },
+      {
+        "id": "maki-03",
+        "name": "Red maki · 6 unidades",
+        "price": "55,90",
+        "desc": "Salmão, brócolis fresco, cream cheese e molho picante.",
+        "source": 12
+      },
+      {
+        "id": "maki-04",
+        "name": "Joy maki camarão · 6 unidades",
+        "price": "59,90",
+        "desc": "Salmão, camarão selecionado, cream cheese e molho picante.",
+        "source": 12
+      },
+      {
+        "id": "maki-05",
+        "name": "Uramaki ebiten · 8 unidades",
+        "price": "54,90",
+        "desc": "Camarão empanado, cream cheese, cebolinha e gergelim.",
+        "source": 12
+      },
+      {
+        "id": "maki-06",
+        "name": "Shake maki · 8 unidades",
+        "price": "54,90",
+        "desc": "Salmão fresco.",
+        "source": 12
+      },
+      {
+        "id": "maki-07",
+        "name": "Uramaki shake negui · 8 unidades",
+        "price": "54,90",
+        "desc": "Salmão com cebolinha, gergelim e pimenta.",
+        "source": 12
+      },
+      {
+        "id": "maki-08",
+        "name": "Uramaki shake grill · 8 unidades",
+        "price": "49,90",
+        "desc": "Salmão grelhado, cream cheese, cebolinha e gergelim.",
+        "source": 12
+      },
+      {
+        "id": "maki-09",
+        "name": "Uramaki Califórnia · 8 unidades",
+        "price": "36,90",
+        "desc": "Kani, pepino e manga fresca.",
+        "source": 12
+      },
+      {
+        "id": "maki-10",
+        "name": "Filadélfia hot · 6 unidades",
+        "price": "55,90",
+        "desc": "Salmão ou kani com cream cheese.",
+        "source": 11
+      },
+      {
+        "id": "maki-11",
+        "name": "Filadélfia light · 6 unidades",
+        "price": "54,90",
+        "desc": "Salmão do dia, cream cheese, cebolinha e gergelim.",
+        "source": 11
+      },
+      {
+        "id": "maki-12",
+        "name": "Joy maki · 6 unidades",
+        "price": "64,90",
+        "desc": "Salmão fresco, camarão empanado por dentro, molho teriyaki e cream cheese.",
+        "source": 12
+      },
+      {
+        "id": "maki-14",
+        "name": "Acelga maki especial · 6 unidades",
+        "price": "52,90",
+        "desc": "Salmão grelhado, cream cheese e Doritos.",
+        "source": 12
+      },
+      {
+        "id": "maki-15",
+        "name": "Joy especial · 6 unidades",
+        "price": "60,90",
+        "desc": "Salmão por fora, batido de salmão com cream cheese.",
+        "source": 12
+      },
+      {
+        "id": "maki-16",
+        "name": "Hot roll · 8 unidades",
+        "price": "54,90",
+        "desc": "Sushi empanado recheado com salmão, kani e cream cheese.",
+        "source": 11
+      }
+    ]
+  },
+  "tepp": {
+    "title": "Teppanyaki",
+    "source": 13,
+    "intro": "Proteína grelhada com legumes refogados no molho especial do Joy.",
+    "items": [
+      {
+        "id": "tepp-01",
+        "name": "Peixe branco",
+        "price": "85,90",
+        "desc": "",
+        "source": 13
+      },
+      {
+        "id": "tepp-02",
+        "name": "Frango",
+        "price": "82,90",
+        "desc": "",
+        "source": 13
+      },
+      {
+        "id": "tepp-03",
+        "name": "Salmão",
+        "price": "109,90",
+        "desc": "",
+        "source": 13
+      },
+      {
+        "id": "tepp-04",
+        "name": "Camarão",
+        "price": "100,90",
+        "desc": "",
+        "source": 13
+      },
+      {
+        "id": "tepp-05",
+        "name": "Frutos do mar",
+        "price": "99,90",
+        "desc": "",
+        "source": 13
+      }
+    ]
+  },
+  "yaki": {
+    "title": "Yakisobas",
+    "source": 14,
+    "intro": "Macarrão yakisoba com grelhados e legumes refogados. Valores: 750 g / 1,2 kg.",
+    "items": [
+      {
+        "id": "yaki-01",
+        "name": "Vegetariano",
+        "price": "61,90 / 92,90",
+        "desc": "Vegetais e legumes.",
+        "source": 14
+      },
+      {
+        "id": "yaki-02",
+        "name": "Frango",
+        "price": "65,90 / 94,90",
+        "desc": "Frango, vegetais e legumes.",
+        "source": 14
+      },
+      {
+        "id": "yaki-03",
+        "name": "Carne",
+        "price": "66,90 / 100,90",
+        "desc": "Carne, vegetais e legumes.",
+        "source": 14
+      },
+      {
+        "id": "yaki-04",
+        "name": "Misto",
+        "price": "67,90 / 105,90",
+        "desc": "Carne, frango, vegetais e legumes.",
+        "source": 14
+      },
+      {
+        "id": "yaki-05",
+        "name": "Max",
+        "price": "75,90 / 108,90",
+        "desc": "Carne, frango, camarão e legumes.",
+        "source": 14
+      },
+      {
+        "id": "yaki-06",
+        "name": "Camarão",
+        "price": "76,90 / 111,90",
+        "desc": "Camarão e legumes.",
+        "source": 14
+      },
+      {
+        "id": "yaki-07",
+        "name": "Frutos do mar",
+        "price": "75,90 / 114,90",
+        "desc": "Camarão, peixe branco, lula e legumes.",
+        "source": 14
+      }
+    ]
+  },
+  "especial": {
+    "title": "Especial Joy",
+    "source": 13,
+    "intro": "",
+    "items": [
+      {
+        "id": "especial-01",
+        "name": "Risoto tailandês",
+        "price": "98,90",
+        "desc": "Camarão fresco, arroz, nirá e molho especial.",
+        "source": 13
+      },
+      {
+        "id": "especial-02",
+        "name": "Filet shimeji e shitake",
+        "price": "85,90",
+        "desc": "Filet ao molho tradicional de shimeji e shitake, com arroz e brócolis.",
+        "source": 13
+      },
+      {
+        "id": "especial-03",
+        "name": "Filet Tibet",
+        "price": "88,90",
+        "desc": "Filet com brócolis fresco, levemente refogado no alho e gengibre em molho suave de shoyu.",
+        "source": 13
+      },
+      {
+        "id": "especial-04",
+        "name": "Frutos do mar no alumínio",
+        "price": "109,90",
+        "desc": "Frutos do mar frescos, shimeji, brócolis ninja e alho-poró.",
+        "source": 13
+      },
+      {
+        "id": "especial-05",
+        "name": "Salmão no alumínio",
+        "price": "118,90",
+        "desc": "Salmão grelhado com shimeji, abacaxi, alho-poró e brócolis ninja.",
+        "source": 13
+      },
+      {
+        "id": "especial-06",
+        "name": "Frango xadrez",
+        "price": "81,90",
+        "desc": "Servido com arroz branco.",
+        "source": 13
+      },
+      {
+        "id": "especial-07",
+        "name": "Camarão xadrez",
+        "price": "105,90",
+        "desc": "Servido com arroz branco.",
+        "source": 13
+      }
+    ]
+  },
+  "sobremesa": {
+    "title": "Sobremesas",
+    "source": 13,
+    "intro": "",
+    "items": [
+      {
+        "id": "sobremesa-01",
+        "name": "Romeu e Julieta à moda do Joy",
+        "price": "36,90",
+        "desc": "Queijo com goiabada enrolados na massa de harumaki.",
+        "source": 13
+      },
+      {
+        "id": "sobremesa-02",
+        "name": "Mini harumaki de Nutella",
+        "price": "40,90",
+        "desc": "4 unidades.",
+        "source": 13
+      }
+    ]
+  },
+  "bebida": {
+    "title": "Bebidas",
+    "source": 15,
+    "intro": "",
+    "items": [
+      {
+        "id": "bebida-01",
+        "name": "Refrigerante lata",
+        "price": "8,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-02",
+        "name": "Refrigerante litro",
+        "price": "13,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-03",
+        "name": "Água mineral com gás",
+        "price": "8,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-04",
+        "name": "Água mineral sem gás",
+        "price": "8,50",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-05",
+        "name": "Chá gelado",
+        "price": "9,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-06",
+        "name": "Schweppes Citrus /Tônica",
+        "price": "9,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-07",
+        "name": "H2O",
+        "price": "9,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-08",
+        "name": "Suco de laranja · copo",
+        "price": "10,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-09",
+        "name": "Suco de laranja · jarra",
+        "price": "19,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "bebida-10",
+        "name": "Roska",
+        "price": "29,90",
+        "desc": "Consulte os sabores disponíveis.",
+        "source": 15
+      }
+    ]
+  },
+  "cerveja": {
+    "title": "Cervejas",
+    "source": 15,
+    "intro": "Long neck.",
+    "items": [
+      {
+        "id": "cerveja-01",
+        "name": "Heineken",
+        "price": "14,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "cerveja-02",
+        "name": "Stella S/glúten",
+        "price": "14,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "cerveja-03",
+        "name": "Budweiser",
+        "price": "12,90",
+        "desc": "",
+        "source": 15
+      }
+    ]
+  },
+  "destilado": {
+    "title": "Saquês e destilados",
+    "source": 15,
+    "intro": "",
+    "items": [
+      {
+        "id": "destilado-01",
+        "name": "Saquê · dose",
+        "price": "22,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "destilado-02",
+        "name": "Saquê · garrafa",
+        "price": "99,50",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "destilado-03",
+        "name": "Whisky 8 anos · dose",
+        "price": "24,90",
+        "desc": "",
+        "source": 15
+      },
+      {
+        "id": "destilado-04",
+        "name": "Whisky 8 anos · garrafa",
+        "price": "179,90",
+        "desc": "",
+        "source": 15
+      }
+    ]
+  }
+}

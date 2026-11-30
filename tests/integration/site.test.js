@@ -20,9 +20,9 @@ afterEach(() => {
 });
 it("filters the real 141-item menu and supports photo-free beverages", () => {
   document.querySelector('[data-filter="bebidas"]').click();
-  const visible = [...document.querySelectorAll(".menu-group")].filter(
-    (g) => !g.hidden,
-  );
+  const visible = [
+    ...document.querySelectorAll("#joy-menu-panel .menu-group"),
+  ].filter((g) => !g.hidden);
   expect(visible.length).toBeGreaterThan(0);
   expect(visible.every((g) => g.dataset.group === "bebidas")).toBe(true);
   expect(document.querySelector("#category-photo").parentElement.hidden).toBe(
@@ -32,7 +32,9 @@ it("filters the real 141-item menu and supports photo-free beverages", () => {
   expect(document.querySelector("#category-photo").parentElement.hidden).toBe(
     false,
   );
-  expect(document.querySelectorAll(".menu-item")).toHaveLength(141);
+  expect(document.querySelectorAll("#joy-menu-panel .menu-item")).toHaveLength(
+    141,
+  );
 });
 it("opens menu, closes via Escape, and restores focus", () => {
   const button = document.querySelector(".menu-toggle");
@@ -169,8 +171,8 @@ it("requires a location choice and keeps Salvador menus out of Praia do Forte", 
   expect(salvador.hidden).toBe(true);
   expect(salvador.inert).toBe(true);
   expect(praia.hidden).toBe(false);
-  expect(praia.textContent).toContain("Folheie o cardápio");
-  expect(praia.querySelectorAll(".price, .executive-pdf")).toHaveLength(0);
+  expect(praia.textContent).toContain("Explore as categorias");
+  expect(praia.querySelectorAll(".executive-pdf")).toHaveLength(0);
   expect(praia.querySelector("#praia-menu-pdf").href).toContain(
     "cardapio-praia-do-forte.pdf",
   );
@@ -182,35 +184,49 @@ it("requires a location choice and keeps Salvador menus out of Praia do Forte", 
   expect(document.querySelector("#executive-menu-panel").hidden).toBe(true);
 });
 
-it("browses the independent Praia menu, categories, zoom and page boundaries", () => {
+it("filters Praia categories independently and keeps each unit's prices", () => {
   document.querySelector("#open-praia-menu").click();
-  const next = document.querySelector("#praia-page-next");
-  const previous = document.querySelector("#praia-page-prev");
-  const image = document.querySelector("#praia-page-image");
-  expect(previous.disabled).toBe(true);
-  next.click();
-  expect(image.src).toContain("praia-menu/02.webp");
-  document.querySelector('[data-praia-page="15"]').click();
-  expect(image.src).toContain("praia-menu/15.webp");
-  next.click();
-  expect(next.disabled).toBe(true);
-  expect(image.src).toContain("praia-menu/16.webp");
-  previous.click();
-  expect(next.disabled).toBe(false);
-  document.querySelector("#praia-zoom").click();
-  expect(
-    document.querySelector("#praia-page-stage").classList.contains("is-zoomed"),
-  ).toBe(true);
-  document.querySelector('[data-praia-page="3"]').click();
-  expect(
-    document.querySelector("#praia-zoom").getAttribute("aria-pressed"),
-  ).toBe("false");
-  expect(document.querySelector("#praia-reader-status").textContent).toContain(
-    "Entradas",
+  const praia = document.querySelector("#praia-menu-panel");
+  const salvador = document.querySelector("#joy-menu-panel");
+  expect(praia.querySelectorAll(".menu-item")).toHaveLength(141);
+  expect(praia.querySelector("#praia-menu-pizza .price").textContent).toBe(
+    "R$ 63,90",
   );
-  image.dispatchEvent(new Event("error"));
-  expect(document.querySelector("#praia-page-error").hidden).toBe(false);
-  next.click();
-  expect(document.querySelector("#praia-page-error").hidden).toBe(true);
+  expect(salvador.querySelector("#menu-pizza .price").textContent).toBe(
+    "R$ 57,90",
+  );
+  for (const category of [
+    "sushis",
+    "combinados",
+    "temakis",
+    "quentes",
+    "bebidas",
+    "entradas",
+  ]) {
+    praia.querySelector(`[data-praia-filter="${category}"]`).click();
+    const visible = [...praia.querySelectorAll(".menu-group")].filter(
+      (g) => !g.hidden,
+    );
+    expect(visible.length).toBeGreaterThan(0);
+    expect(visible.every((g) => g.dataset.group === category)).toBe(true);
+    expect(visible[0].open).toBe(true);
+    expect(
+      praia.querySelector("#praia-category-photo").parentElement.hidden,
+    ).toBe(category === "bebidas");
+    expect(
+      salvador
+        .querySelector('[data-filter="entradas"]')
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+  }
+  expect(
+    praia.querySelector("#praia-menu-maki .menu-item:nth-child(9) .price")
+      .textContent,
+  ).toBe("R$ 36,90");
+  expect(praia.querySelector("#praia-menu-yaki .price").textContent).toBe(
+    "R$ 61,90 / 92,90",
+  );
+  const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+  expect(new Set(ids).size).toBe(ids.length);
   expect(document.querySelector("#salvador-menu-panel").hidden).toBe(true);
 });

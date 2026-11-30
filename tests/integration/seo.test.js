@@ -132,7 +132,7 @@ it("keeps the complete menu and local answers accessible without JavaScript", ()
   expect(doc.querySelector(".hero-description").textContent).toContain(
     "Salvador e Praia do Forte",
   );
-  expect(doc.querySelectorAll(".menu-item")).toHaveLength(141);
+  expect(doc.querySelectorAll(".menu-item")).toHaveLength(282);
   expect(doc.querySelectorAll(".menu-group[hidden]")).toHaveLength(0);
   expect(doc.querySelectorAll("#duvidas details")).toHaveLength(6);
   for (const id of ["joy-menu-panel", "executive-menu-panel"]) {
