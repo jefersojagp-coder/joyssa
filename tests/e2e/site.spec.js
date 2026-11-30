@@ -358,10 +358,13 @@ test("location cards disclose only their own menus", async ({
   await expect(page.locator('[data-filter="temakis"]')).toBeFocused();
   await page.locator("#open-praia-menu").click();
   await expect(page.locator("#praia-menu-panel")).toBeVisible();
-  await expect(page.locator("#praia-menu-panel")).toContainText("Em breve");
+  await expect(page.locator("#praia-menu-panel")).toContainText(
+    "Folheie o cardápio",
+  );
   await expect(page.locator("#salvador-menu-panel")).toBeHidden();
   await expect(page.locator(".price:visible")).toHaveCount(0);
-  await expect(page.locator(".pdf-link:visible")).toHaveCount(0);
+  await expect(page.locator(".pdf-link:visible")).toHaveCount(1);
+  await expect(page.locator("#praia-menu-pdf")).toBeVisible();
   await page.locator('[data-close-location="praia"]').click();
   await expect(page.locator("#open-praia-menu")).toBeFocused();
   await page.locator("#open-salvador-menu").click();
@@ -374,4 +377,39 @@ test("location cards disclose only their own menus", async ({
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("Praia menu pages remain readable and independent on desktop and mobile", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#cardapio");
+  await page.locator("#open-praia-menu").click();
+  await expect(page.locator("#open-executive-menu")).toBeHidden();
+  const image = page.locator("#praia-page-image");
+  await page.locator('[data-praia-page="3"]').click();
+  await expect(image).toHaveJSProperty("complete", true);
+  await expect(image).toHaveAttribute("src", "assets/praia-menu/03.webp");
+  expect(await image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(1000);
+  await page.locator("#praia-zoom").click();
+  await expect(page.locator("#praia-page-stage")).toHaveClass(/is-zoomed/);
+  await page.locator("#praia-zoom").click();
+  await page.locator("#praia-page-select").selectOption("16");
+  await expect(page.locator("#praia-page-next")).toBeDisabled();
+  await page.locator("#praia-page-select").selectOption("1");
+  await expect(page.locator("#praia-page-prev")).toBeDisabled();
+  await page.locator('[data-praia-page="15"]').click();
+  await expect(page.locator("#praia-reader-status")).toContainText("Bebidas");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await testInfo.attach("praia-menu", {
+    body: await page.screenshot(),
+    contentType: "image/png",
+  });
+  const pdf = await page.request.get("/assets/cardapio-praia-do-forte.pdf");
+  expect(pdf.ok()).toBe(true);
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });

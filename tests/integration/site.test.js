@@ -169,12 +169,48 @@ it("requires a location choice and keeps Salvador menus out of Praia do Forte", 
   expect(salvador.hidden).toBe(true);
   expect(salvador.inert).toBe(true);
   expect(praia.hidden).toBe(false);
-  expect(praia.textContent).toContain("Em breve");
-  expect(praia.querySelectorAll(".price, .pdf-link")).toHaveLength(0);
+  expect(praia.textContent).toContain("Folheie o cardápio");
+  expect(praia.querySelectorAll(".price, .executive-pdf")).toHaveLength(0);
+  expect(praia.querySelector("#praia-menu-pdf").href).toContain(
+    "cardapio-praia-do-forte.pdf",
+  );
   document.querySelector('[data-close-location="praia"]').click();
   expect(praia.hidden).toBe(true);
   expect(document.activeElement.id).toBe("open-praia-menu");
   document.querySelector("#open-salvador-menu").click();
   expect(document.querySelector("#joy-menu-panel").hidden).toBe(true);
   expect(document.querySelector("#executive-menu-panel").hidden).toBe(true);
+});
+
+it("browses the independent Praia menu, categories, zoom and page boundaries", () => {
+  document.querySelector("#open-praia-menu").click();
+  const next = document.querySelector("#praia-page-next");
+  const previous = document.querySelector("#praia-page-prev");
+  const image = document.querySelector("#praia-page-image");
+  expect(previous.disabled).toBe(true);
+  next.click();
+  expect(image.src).toContain("praia-menu/02.webp");
+  document.querySelector('[data-praia-page="15"]').click();
+  expect(image.src).toContain("praia-menu/15.webp");
+  next.click();
+  expect(next.disabled).toBe(true);
+  expect(image.src).toContain("praia-menu/16.webp");
+  previous.click();
+  expect(next.disabled).toBe(false);
+  document.querySelector("#praia-zoom").click();
+  expect(
+    document.querySelector("#praia-page-stage").classList.contains("is-zoomed"),
+  ).toBe(true);
+  document.querySelector('[data-praia-page="3"]').click();
+  expect(
+    document.querySelector("#praia-zoom").getAttribute("aria-pressed"),
+  ).toBe("false");
+  expect(document.querySelector("#praia-reader-status").textContent).toContain(
+    "Entradas",
+  );
+  image.dispatchEvent(new Event("error"));
+  expect(document.querySelector("#praia-page-error").hidden).toBe(false);
+  next.click();
+  expect(document.querySelector("#praia-page-error").hidden).toBe(true);
+  expect(document.querySelector("#salvador-menu-panel").hidden).toBe(true);
 });

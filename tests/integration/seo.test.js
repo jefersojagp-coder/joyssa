@@ -77,7 +77,7 @@ it("exports indexable production metadata without changing the presentation prev
   expect(
     existsSync(`work/joy-production/${praia.image.slice(url.length)}`),
   ).toBe(true);
-  expect(praia.hasMenu).toBeUndefined();
+  expect(praia.hasMenu).toEqual([{ "@id": `${url}#menu-praia-do-forte` }]);
 
   expect(business.openingHoursSpecification).toHaveLength(2);
   expect(business.openingHoursSpecification[0]).toMatchObject({
@@ -91,7 +91,7 @@ it("exports indexable production metadata without changing the presentation prev
     closes: "23:00",
   });
   const menus = graph.filter((entry) => entry["@type"] === "Menu");
-  expect(menus).toHaveLength(2);
+  expect(menus).toHaveLength(3);
   expect(menus[0].hasMenuSection.map((entry) => entry.name)).toEqual([
     "Entradas",
     "Sushis & sashimis",
@@ -101,7 +101,11 @@ it("exports indexable production metadata without changing the presentation prev
     "Bebidas",
   ]);
   for (const menu of menus) {
-    expect(business.hasMenu).toContainEqual({ "@id": menu["@id"] });
+    expect(
+      menu["@id"].endsWith("#menu-praia-do-forte")
+        ? praia.hasMenu
+        : business.hasMenu,
+    ).toContainEqual({ "@id": menu["@id"] });
     expect(
       existsSync(`work/joy-production/${new URL(menu.subjectOf.url).pathname}`),
     ).toBe(true);

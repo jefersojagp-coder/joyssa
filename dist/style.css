@@ -190,3 +190,21 @@ body.motion-paused .delivery-icon{animation:none;translate:none}
 
 .hero-description{font-size:20px;line-height:1.6}
 @media(max-width:800px){.hero-description{font-size:18px}}
+
+#praia-menu-pdf{display:inline-flex;margin:20px 0 35px}
+.praia-reader{max-width:100%;scroll-margin-top:115px}
+.praia-categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.praia-categories button,.praia-reader-toolbar button,.praia-reader-navigation button{border:1px solid var(--line);border-radius:24px;background:white;color:var(--ink);min-height:44px;padding:12px 18px;font:inherit;font-size:14px}
+.praia-categories button{display:flex;gap:10px}.praia-categories button>span:first-child{color:var(--red)}
+.praia-categories button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+.praia-reader-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;max-width:780px;margin:auto}
+.praia-reader-toolbar label{display:grid;gap:6px;min-width:0;font-size:14px}.praia-reader-toolbar select{max-width:100%;min-height:46px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;font-size:16px}
+.praia-reader-status{font-size:14px;color:var(--muted);max-width:780px;margin:20px auto 12px}
+.praia-page-stage{max-width:780px;margin:auto;background:#f4f2ee;border:1px solid var(--line);border-radius:12px;overflow:auto;overscroll-behavior-x:contain;position:relative}
+.praia-page-stage img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:1556/2200;object-fit:contain}
+.praia-page-stage.is-zoomed img{width:1400px;max-width:none}
+#praia-page-error{padding:24px;font-size:16px}
+.praia-reader-navigation{display:flex;justify-content:space-between;gap:16px;max-width:780px;margin:20px auto}
+.praia-reader-navigation button:disabled{opacity:.4;cursor:default}.praia-reader-navigation button:not(:disabled):hover,.praia-reader-toolbar button:hover{border-color:var(--red);color:var(--red)}
+.praia-reader .menu-note{max-width:780px;margin:24px auto;font-size:14px}
+@media(max-width:760px){.praia-reader{scroll-margin-top:100px}.praia-categories{display:grid;grid-template-columns:1fr 1fr;gap:8px}.praia-categories button{font-size:13px;padding:10px;text-align:left;align-items:center}.praia-reader-toolbar{flex-wrap:wrap}.praia-reader-toolbar label{width:100%}.praia-reader-toolbar button{margin-left:auto}.praia-reader-navigation button{font-size:13px;padding:10px 14px}}

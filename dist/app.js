@@ -5,6 +5,7 @@ import {
   revealState,
 } from "./lib/motion.js";
 import { installObservability } from "./lib/observability.js";
+import { installPraiaMenu } from "./lib/praia-menu.js";
 import { connectSentry } from "./lib/sentry.js";
 import monitoringConfig from "./monitoring-config.js";
 
@@ -15,6 +16,8 @@ const motionButton = document.querySelector("#motion-toggle");
 let paused = false;
 const motionSubscribers = [];
 const motionAllowed = () => !paused && !reducedMotion.matches;
+
+installPraiaMenu(motionAllowed);
 
 const setMenuVisible = createDisclosure(mobileNav, motionAllowed);
 function closeMenu(keyboard = false) {

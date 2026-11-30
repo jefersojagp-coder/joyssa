@@ -90,6 +90,7 @@ const praiaDoForte = {
     addressRegion: "BA",
     addressCountry: "BR",
   },
+  hasMenu: [{ "@id": `${url}#menu-praia-do-forte` }],
   image: `${url}assets/joy-praia-do-forte.png`,
   logo: `${url}assets/logo.png`,
   openingHoursSpecification: [
@@ -133,6 +134,12 @@ const menus = [
     name: "Menu Executivo",
     selector: ".executive-group summary",
     pdf: ".executive-pdf",
+  },
+  {
+    id: "menu-praia-do-forte",
+    name: "Cardápio Joy — Praia do Forte",
+    selector: ".praia-categories button",
+    pdf: "#praia-menu-pdf",
   },
 ].map((menu) => ({
   "@type": "Menu",
